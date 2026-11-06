@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+	<title>Adam Hung's Homepage</title>
+	<link rel="icon" type="image/png" sizes="32x32" href="res/favicon-32.png">
+	<link rel="icon" type="image/png" sizes="192x192" href="res/favicon.png">
+	<link rel="apple-touch-icon" href="res/apple-touch-icon.png">
+
+	<link href="res/css/bootstrap.min.css" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+	<style>
+      body {
+        background: #d8d8d8;
+        min-height: 100vh;
+        color: #1a1a1a;
+        font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-weight: 400;
+        position: relative;
+      }
+
+      body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 1;
+        z-index: -1;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.5'/%3E%3C/svg%3E");
+        pointer-events: none;
+        mix-blend-mode: overlay;
+      }
+
+      body::after {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 1;
+        z-index: -1;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter2'%3E%3CfeTurbulence type='turbulence' baseFrequency='1.2' numOctaves='3' seed='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter2)' opacity='0.3'/%3E%3C/svg%3E");
+        pointer-events: none;
+        mix-blend-mode: soft-light;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .header, .publications-section {
+        animation: fadeInUp 0.8s ease-out;
+      }
+
+      .publications-section {
+        animation-delay: 0.2s;
+        animation-fill-mode: both;
+      }
+
+      .header {
+        width: auto;
+        max-width: auto;
+        padding: 3rem 1rem;
+      }
+
+      .container {
+        position: relative;
+      }
+
+      h2 {
+        font-family: 'DM Sans', sans-serif;
+        font-weight: 900;
+        font-size: 3.5rem;
+        color: #000;
+        letter-spacing: -0.03em;
+        margin-bottom: 1rem;
+        line-height: 1.1;
+      }
+
+      h3 {
+        font-family: 'DM Sans', sans-serif;
+        font-weight: 900;
+        font-size: 2rem;
+        color: #000;
+        letter-spacing: -0.02em;
+        margin-bottom: 1.5rem;
+        margin-top: 2rem;
+        border-bottom: 4px solid #000;
+        padding-bottom: 0.5rem;
+        display: inline-block;
+      }
+
+      body, p {
+        font-size: 1.05rem;
+        line-height: 1.7;
+        color: #1a1a1a;
+      }
+
+      a:link, a:visited {
+        color: #000;
+        text-decoration: none;
+        font-weight: 500;
+        border-bottom: 2px solid #e63946;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+      }
+
+      a:hover {
+        color: #e63946;
+        border-bottom-color: #000;
+        transform: translateY(-1px);
+      }
+
+      hr {
+        border: 0;
+        height: 3px;
+        background: #000;
+        margin: 2rem 0;
+      }
+
+      .gap-20 {height: 30px;}
+      .gap-10 {height: 15px;}
+      .hgap-6perc {width: 6%;}
+      .hgap-7perc {width: 7%;}
+
+      ::selection {
+        background: #e63946;
+        color: white;
+      }
+
+      .section-div {height: 4em}
+      .content-div {height: 0.5em}
+      .small-div {height: 1em}
+
+      .affiliations {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-top: 1.5rem;
+      }
+
+      .affiliations .logo-img {
+        height: 60px;
+        width: auto;
+        transition: transform 0.3s ease;
+      }
+
+      .affiliations .logo-img:hover {
+        transform: scale(1.1);
+      }
+
+      .header .row.align-items-center {
+        background: white;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        border-radius: 0px;
+        box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+        border: 2px solid #000;
+        transition: all 0.3s ease;
+      }
+
+      .publications-section .row.align-items-center {
+        padding: 1.25rem 0;
+        margin-bottom: 1.5rem;
+        border-bottom: 1px solid #e0e0e0;
+      }
+
+      .publications-section .row.align-items-center:last-of-type {
+        margin-bottom: 0;
+        border-bottom: none;
+      }
+
+      .publications-section {
+        background: white;
+        padding: 2rem;
+        border: 2px solid #000;
+        box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+      }
+
+      video {
+        border: 2px solid #000;
+        width: 100%;
+        max-width: none;
+      }
+
+      .col-md-3 {
+        flex: 0 0 30%;
+        max-width: 30%;
+      }
+
+      .col-md-9 {
+        flex: 0 0 70%;
+        max-width: 70%;
+      }
+
+      .profile-photo {
+        border: 2px solid #000;
+        box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+        transition: transform 0.3s ease;
+      }
+
+      .profile-photo:hover {
+        transform: rotate(-2deg) scale(1.02);
+      }
+
+      .profile-pfp-block {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.65rem;
+        flex-wrap: wrap;
+        width: 100%;
+      }
+
+      .profile-photo-btn {
+        background: none;
+        border: none;
+        padding: 0;
+        margin: 0;
+        cursor: pointer;
+        flex: 0 0 auto;
+        width: 85%;
+        max-width: 220px;
+        line-height: 0;
+      }
+
+      .profile-photo-btn:focus-visible {
+        outline: 2px solid #e63946;
+        outline-offset: 4px;
+        border-radius: 32px;
+      }
+
+      .profile-photo-btn .profile-photo {
+        width: 100%;
+        margin-bottom: 0;
+      }
+
+      .pfp-hint {
+        flex: 1 1 7.5rem;
+        max-width: 11rem;
+        margin: 0;
+        font-size: 0.82rem;
+        line-height: 1.35;
+        color: #444;
+        text-align: left;
+      }
+
+      font[size="4"] b {
+        font-weight: 700;
+        font-size: 1.25rem;
+      }
+
+      .tldr {
+        background: #f0f0f0;
+        padding: 0.75rem 1rem;
+        margin-top: 0.75rem;
+        border-left: 3px solid #e63946;
+        font-size: 0.95rem;
+        line-height: 1.6;
+      }
+
+      .tldr::before {
+        content: "💬 TL;DR: ";
+        font-weight: 700;
+        color: #000;
+      }
+
+	</style>
+
+
+	<!-- jQuery (necessary for Bootstrap's JavaScript plugins) -->
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+	<!-- Include all compiled plugins (below), or include individual files as needed -->
+	<script src="res/js/bootstrap.min.js"></script>
+	<!-- GoatCounter: private visitor analytics -->
+	<script data-goatcounter="https://adamhung.goatcounter.com/count"
+	        async src="//gc.zgo.at/count.js"></script>
+</head>
+
+<div class="header">
+	<div class="container">
+		<div class="content-div"></div>
+		<div class="row align-items-center">
+			<div class="col-md-3 align-column-center">
+				<div class="profile-pfp-block">
+					<button type="button" class="profile-photo-btn" id="profile-photo-toggle" aria-label="Show next portrait">
+						<img class="img-fluid profile-photo" id="profile-photo" src="res/pfps/1_riss.jpg"
+						     style="border-radius:30px" alt="Portrait of Adam Hung">
+					</button>
+					<p class="pfp-hint">Click for more!</p>
+				</div>	
+			</div>
+			<div class="col-md-9 align-column-center">
+				<h2> Adam Hung </h2>
+				Email: adamhung@andrew.cmu.edu<br>
+				<a href="https://scholar.google.com/citations?user=FCFyEYkAAAAJ&hl=en" target="_blank"> Google Scholar </a><br>
+				<a href="https://www.linkedin.com/in/adam-hung-389a38220/" target="_blank"> LinkedIn </a>
+				<!-- & <a href="https://github.com/HaozhiQi" target="_blank"> GitHub </a> -->
+				<!-- & <a href="https://twitter.com/HaozhiQ" target="_blank"> Twitter </a> -->
+
+				<div class="small-div"></div>
+				I am a second year Robotics PhD student at Carnegie Mellon University advised by <a href="https://ichnow.ski" target="_blank">Jeffrey Ichnowski</a>. 
+				My interests include learning from human videos, generative modeling for robotics, and manipulation with multi-fingered hands.
+				My research is supported by the NSF Graduate Research Fellowship Program and the CMU Robotic Vision Fellowship.
+
+				<p>
+				Previously, I received a Bachelors in Robotics Engineering from the University of Michigan in 2025.
+				I also worked on reinforcement learning at <a href="https://www.symbotic.com" target="_blank">Symbotic</a> as an intern.
+				</p>
+				
+				
+				<!-- Affiliations logos -->
+				<div class="affiliations" aria-label="Affiliations">
+
+					<a href="https://www.ri.cmu.edu" target="_blank" title="CMU Robotics Institute">
+						<img class="logo-img" src="res/logos/ri.svg" alt="Carnegie Mellon Robotics Institute logo">
+					</a>
+
+					<a href="https://robotics.umich.edu" target="_blank" title="University of Michigan Robotics">
+						<img class="logo-img" src="res/logos/mrob.png" alt="University of Michigan Robotics logo">
+					</a>
+
+					<a href="https://www.nsfgrfp.org" target="_blank" title="NSF Graduate Research Fellowship Program">
+						<img class="logo-img" src="res/logos/nsf.png" alt="National Science Foundation logo">
+					</a>
+					
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- <div class="container">
+	<h3> Activities </h3>
+	<ul>
+		<li>
+			Co-organize workshop on <a href="http://www.touchprocessing.org/2024/" target="_blank">Touch Processing: From Data to Knowledge</a> at NeurIPS 2024.
+		</li>
+	<div class="content-div"></div>
+</div> -->
+
+
+<div class="container">
+	<div class="publications-section">
+	<!-- publications come here -->
+	<h3> Publications <font size="3" style="font-weight:normal">(*indicates equal contribution)</font></h3>
+
+	<div class="small-div"></div>
+
+	<!------------------------- ModAR --------------------------------->
+	<div class="row align-items-center">
+		<div class="col-md-3 align-column-center">
+			<center>
+				<video playsinline autoplay loop muted src="res/figs/modar.mp4" width="100%" preload="metadata"
+				       style="border-radius:10px;"></video>
+			</center>
+		</div>
+		<div class="col-md-9">
+			<font size="4"> <b> ModAR: Modality-Autoregressive World-Action Models </b></font><br>
+			<font size="3">
+				<b>Adam Hung</b>,
+				<a href="https://www.bart-ai.com" target="_blank">Bardienus P. Duisterhof</a>,
+				<a href="https://www.cs.cmu.edu/~deva/" target="_blank">Deva Ramanan</a>,
+				<a href="https://ichnow.ski" target="_blank">Jeffrey Ichnowski</a>
+			</font>
+			<br>
+			<i>arXiv, 2026</i><br>
+			<a href="https://adamhung60.github.io/ModAR/" target="_blank"> [Website] </a>
+			<a href="https://arxiv.org/pdf/2609.17524" target="_blank"> [Paper] </a>
+			<a href="https://www.youtube.com/watch?v=CQ-IfoT0STQ" target="_blank"> [Video] </a>
+			<div class="tldr">ModAR is a World Action Model (WAM) that predicts multiple future modalities one at a time—point tracks, DINO features, then depth—before generating actions.
+				We conduct a systematic study training multimodal WAMs from scratch and find that ModAR outperforms existing WAM formulations across data scales.
+				Our 30.1M scratch-trained model even outperforms a 6B video-model-initialized model finetuned on the same data!</div>
+		</div>
+	</div>
+	<div class="content-div"></div>
+
+	<!------------------------- PointZero --------------------------------->
+	<div class="row align-items-center">
+		<div class="col-md-3 align-column-center">
+			<center>
+				<video playsinline autoplay loop muted src="res/figs/p0.mov" width="100%" preload="metadata"
+				       style="border-radius:10px;"></video>
+			</center>
+		</div>
+		<div class="col-md-9">
+			<font size="4"> <b> PointZero: 3D Point Track Completion as a Spatiotemporal Pre-Training Objective </b></font><br>
+			<font size="3">
+				<a href="https://www.bart-ai.com" target="_blank">Bardienus P. Duisterhof</a>,
+				<a href="https://kywind.github.io" target="_blank">Kaifeng Zhang</a>*,
+				<b>Adam Hung</b>*,
+				<a href="https://wenbowen123.github.io" target="_blank">Bowen Wen</a>,
+				<a href="https://research.nvidia.com/person/stan-birchfield" target="_blank">Stan Birchfield</a>,
+				<a href="https://yunzhuli.github.io" target="_blank">Yunzhu Li</a>,
+				<a href="https://www.cs.cmu.edu/~deva/" target="_blank">Deva Ramanan</a>,
+				<a href="https://ichnow.ski" target="_blank">Jeffrey Ichnowski</a>
+			</font>
+			<br>
+			<i> Conference on Neural Information Processing Systems (NeurIPS), 2026</i><br>
+			<a href="https://pointzero-wam.github.io" target="_blank"> [Website] </a>
+			<a href="https://arxiv.org/pdf/2609.19142" target="_blank"> [Paper] </a>
+			<div class="tldr">PointZero proposes 3D point track completion as a pretraining objective:
+				given an <span style="white-space:nowrap">RGB-D</span> image and a few sparse point trajectories, it predicts future dense 3D motion.
+				Pretrained on our custom synthetic dataset, PointZero learns transferable 3D dynamics priors that
+				improve real-world action-conditioned dynamics prediction and robot manipulation after fine-tuning.</div>
+		</div>
+	</div>
+	<div class="content-div"></div>
+
+	<!------------------------- 3PoinTr --------------------------------->
+	<div class="row align-items-center">
+		<div class="col-md-3 align-column-center">
+			<center>
+				<video playsinline autoplay loop muted src="res/figs/3pointr.mov" width="100%" preload="metadata"
+				       style="border-radius:10px;"></video>
+			</center>
+		</div>
+		<div class="col-md-9">
+			<font size="4"> <b> 3PoinTr: From Human Videos to Robot Policies with 3D Point-Track Plans </b></font><br>
+			<font size="3">
+				<b>Adam Hung</b>,
+				<a href="https://www.bart-ai.com" target="_blank">Bardienus P. Duisterhof</a>,
+				<a href="https://ichnow.ski" target="_blank">Jeffrey Ichnowski</a>
+			</font>
+			<br>
+			<i>arXiv, 2026</i><br>
+			<a href="https://adamhung60.github.io/3PoinTr/" target="_blank"> [Website] </a>
+			<a href="https://arxiv.org/pdf/2603.08485" target="_blank"> [Paper] </a>
+			<!-- <a href="https://youtu.be/RzSJzVYiNpw" target="_blank"> [Video] </a> -->
+			<div class="tldr">3PoinTr learns robot manipulation from human videos by predicting dense 3D point tracks as a global task plan.
+				Rather than directly imitating human motion, it compresses these tracks into plan tokens that guide a closed-loop policy,
+				allowing humans and robots to use different motions and strategies.</div>
+		</div>
+	</div>
+	<div class="content-div"></div>
+
+	<!------------------------- Humanoids 24 --------------------------------->
+	<div class="row align-items-center">
+		<div class="col-md-3 align-column-center">
+			<center>
+				<video playsinline autoplay loop muted src="res/figs/pottery.mp4" width="100%" preload="metadata"
+				       style="border-radius:10px;"></video>
+			</center>
+		</div>
+		<div class="col-md-9">
+			<font size="4"> <b> RoPotter: Toward Robotic Pottery and Deformable Object Manipulation with Structural Priors </b></font><br>
+			<font size="3">
+				<a href="https://uksangyoo.github.io" target="_blank">Uksang Yoo</a>*,
+				<b> Adam Hung</b>*,
+				<a href="https://scholar.google.com/citations?user=7CLS0LwAAAAJ&hl=en" target="_blank">Jonathan Francis</a>,
+				<a href="https://www.cs.cmu.edu/~./jeanoh/" target="_blank">Jean Oh</a>,
+				<a href="https://ichnow.ski" target="_blank">Jeffrey Ichnowski</a>
+			</font>
+			<br>
+			<i> IEEE International Conference on Humanoid Robots (Humanoids), 2024</i><br>
+			<b style="color:#d90429; font-weight: 700;">Best Oral Presentation Finalist Award</b><br>
+			<a href="https://robot-pottery.github.io" target="_blank"> [Website] </a>
+			<a href="https://arxiv.org/pdf/2408.02184" target="_blank"> [Paper] </a>
+			<!-- <a href="https://github.com/HaozhiQi/penspin/" target="_blank"> [Code] </a> -->
+			<a href="https://youtu.be/4XsfRiHdmxw" target="_blank"> [Video] </a>
+			<!-- <a href="https://twitter.com/HaozhiQ/status/1817949548813152763" target="_blank"> [Summary] </a> -->
+			<div class="tldr">RoPotter learns to create bowls on a pottery wheel by using structural priors to inform a continuously deforming mesh representation of the clay.</div>
+		</div>
+	</div>
+	<div class="content-div"></div>
+
+	<!------------------------- ICRA 2026 --------------------------------->
+	<div class="row align-items-center">
+		<div class="col-md-3 align-column-center">
+			<center>
+				<video playsinline autoplay loop muted src="res/figs/vf.mov" width="100%" preload="metadata"
+				       style="border-radius:10px;"></video>
+			</center>
+		</div>
+		<div class="col-md-9">
+			<font size="4"> <b> AVO: Amortized Value Optimization for Contact Mode Switching in Multi-Finger Manipulation </b></font><br>
+			<font size="3">
+				<b> Adam Hung</b>,
+				<a href="https://fanyangr.github.io" target="_blank">Fan Yang</a>*,
+				<a href="https://scholar.google.com/citations?user=XeQc-moAAAAJ&hl=en" target="_blank">Abhinav Kumar</a>*,
+				<a href="https://scholar.google.com/citations?user=rNOMbXUAAAAJ&hl=es" target="_blank">Sergio Aguilera Marinovic</a>,
+				<a href="https://scholar.google.com/citations?user=cYHiAToAAAAJ&hl=en" target="_blank">Soshi Iba</a>,
+				<a href="https://scholar.google.com/citations?user=7NGxvsgAAAAJ&hl=en" target="_blank">Rana Soltani Zarrin</a>,
+				<a href="https://berenson.robotics.umich.edu" target="_blank">Dmitry Berenson</a>
+			</font>
+			<br>
+			<i>arXiv, 2025</i><br>
+			<a href="https://arxiv.org/abs/2510.07548" target="_blank"> [Paper] </a>
+			<a href="https://youtu.be/udSvcswijNU" target="_blank"> [Video] </a>
+			<!-- <a href="https://github.com/HaozhiQi/penspin/" target="_blank"> [Code] </a> -->
+			<!-- <a href="https://twitter.com/HaozhiQ/status/1817949548813152763" target="_blank"> [Summary] </a> -->
+			<div class="tldr"> Long-horizon trajectory optimization can be made tractable by decomposing the problem into contact-mode-specific subtasks. AVO bridges these subtasks with a learned value-function ensemble that guides each subtask toward states that are advantageous for future subtasks, and simultaneously reduces online computation. </div>
+		</div>
+	</div>
+	<div class="content-div"></div>
+
+	<!------------------------- ICAR 2025 -------------------------------gff-->
+	<div class="row align-items-center">
+		<div class="col-md-3 align-column-center">
+			<center>
+				<video playsinline autoplay loop muted src="res/figs/mapex.mp4" width="100%" preload="metadata"
+				       style="border-radius:10px;"></video>
+			</center>
+		</div>
+
+		<div class="col-md-9">
+			<font size="4"> <b> MapExRL: Learning Efficient Indoor Mapping and Exploration using Predicted Global Map Context </b></font><br>
+			<font size="3">
+				<a href="https://www.linkedin.com/in/narek-harutyunyan-428069233/" target="_blank">Narek Harutyunyan</a>,
+				<a href="https://bradymoon.com" target="_blank">Brady Moon</a>,
+				<a href="https://seungchan-kim.github.io" target="_blank">Seungchan Kim</a>,
+				<b> Adam Hung</b>,
+				<a href="https://cherieho.com" target="_blank">Cherie Ho</a>,
+				<a href="https://www.ri.cmu.edu/ri-faculty/sebastian-scherer/" target="_blank">Sebastian Scherer</a>
+			</font>
+			<br>
+			<i> International Conference on Advanced Robotics (ICAR), 2025 </i><br>
+			<a href="https://mapexrl.github.io" target="_blank"> [Website] </a>
+			<a href="https://arxiv.org/pdf/2503.01548" target="_blank"> [Paper] </a>
+			<a href="https://www.youtube.com/watch?si=C1JXBOXeQL3XrdB0&v=aprE3y0vcpY&feature=youtu.be" target="_blank"> [Video] </a>
+			<div class="tldr"> MapExRL uses global indoor map predictions and a budget-aware RL policy to exploit structure in indoor environments, outperforming greedy algorithms and other prior methods on long-horizon indoor exploration.</div>
+		</div>
+	</div>
+	<div class="content-div"></div>
+
+	<!------------------------- ICRA 25 --------------------------------->
+	<div class="row align-items-center">
+		<div class="col-md-3 align-column-center">
+			<center>
+				<video playsinline autoplay loop muted src="res/figs/skootr_website.mp4" width="100%" preload="metadata"
+				       style="border-radius:10px;"></video>
+			</center>
+		</div>
+		<div class="col-md-9">
+			<font size="4"> <b> SKOOTR: A SKating, Omni-Oriented, Tripedal Robot </b></font><br>
+			<font size="3">
+				<b> Adam Hung</b>,
+				<a href="https://scholar.google.com/citations?user=n9x7jvMAAAAJ&hl=en" target="_blank">Challen Enninful Adu</a>,
+				<a href="https://robotics.umich.edu/profile/talia-moore/" target="_blank">Talia Moore</a>
+			</font>
+			<br>
+			<i> IEEE International Conference on Robotics and Automation (ICRA), 2025</i><br>
+			<a href="https://www.embirlab.com/skootr" target="_blank"> [Website] </a>
+			<a href="https://arxiv.org/pdf/2402.04374" target="_blank"> [Paper] </a>
+			<a href="https://youtu.be/ggDaJ8BOJl0" target="_blank"> [Video] </a>
+			<div class="tldr"> SKOOTR is a brittlestar-inspired tripedal robot that explores the advantages of radially symmetric form-factors. SKOOTR is highly stable and maneuverable, and enables several novel forms of locomotion.</div>
+		</div>
+	</div>
+	<div class="content-div"></div>
+
+	</div>
+</div>
+
+<div class="section-div"></div>
+
+<script>
+(function () {
+	/* Add each file under res/pfps/ here—browsers cannot read the folder list on a static site. */
+	var pfpPaths = [
+		'res/pfps/1_riss.jpg',
+		'res/pfps/2_icra40.JPG',
+		'res/pfps/3_willow.jpg'
+	];
+	var index = 0;
+	var img = document.getElementById('profile-photo');
+	var btn = document.getElementById('profile-photo-toggle');
+	btn.addEventListener('click', function () {
+		index = (index + 1) % pfpPaths.length;
+		img.src = pfpPaths[index];
+	});
+})();
+</script>
+
+</html>
